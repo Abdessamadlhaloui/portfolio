@@ -80,7 +80,8 @@
     "gatsby-remark-code-titles": "^1.1.0",
     "husky": "^6.0.0",
     "lint-staged": "^10.1.2",
-    "prettier": "^2.2.1"
+    "prettier": "^2.2.1",
+    "webpack": "5.111.0"
   },
   "overrides": {
     "postcss": "^8.4.31",

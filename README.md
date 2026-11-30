@@ -42,7 +42,7 @@ This is the personal portfolio of **Abdessamad Lahlaoui**, a final-year AI & Dat
 | Typography | Calibre + SF Mono (self-hosted)                             |
 | Content    | Markdown files in `content/`                                |
 | Hosting    | Netlify                                                     |
-| Build      | Node 18+ recommended                                        |
+| Build      | Node 22 + npm                                               |
 
 ---
 
@@ -50,17 +50,16 @@ This is the personal portfolio of **Abdessamad Lahlaoui**, a final-year AI & Dat
 
 ### Prerequisites
 
-- **Node.js** — v18 LTS recommended (v20/v22 also supported; v24 may need extra flags)
-- **npm** — v9 or higher
+- **Node.js** — v22, as pinned in `.nvmrc`
+- **npm** — the version bundled with Node 22
 
 ### Install dependencies
 
 ```bash
-cd v4
-npm install --legacy-peer-deps
+npm ci
 ```
 
-> `--legacy-peer-deps` is needed due to some peer dependency conflicts with Gatsby 3 packages.
+The project’s `.npmrc` enables `legacy-peer-deps` for Gatsby 3’s peer dependency conflicts. Use npm to keep local installs and Netlify on the same `package-lock.json`.
 
 ---
 
@@ -71,8 +70,6 @@ npm run develop
 ```
 
 The site will be available at **http://localhost:8000**
-
-> If you're on Node v24, the scripts already handle the OpenSSL compatibility flag via `cross-env NODE_OPTIONS=--openssl-legacy-provider`. No extra setup needed.
 
 ---
 
@@ -105,9 +102,10 @@ A `netlify.toml` is included at the root of this repo. To deploy:
 
 The `netlify.toml` sets:
 
-- **Build command**: `npm run build`
+- **Build command**: `npm run build`, after installing from `package-lock.json` if dependencies are missing
 - **Publish directory**: `public`
-- **Node version**: 18 (for compatibility)
+
+Netlify uses Node 22 from `.nvmrc` and installs dependencies with npm.
 
 ---
 
