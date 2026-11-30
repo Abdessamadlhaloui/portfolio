@@ -1,5 +1,5 @@
 [build]
-  command = "npm run build"
+  command = "(npm ls --depth=0 --include=dev >/dev/null 2>&1 || HUSKY=0 npm ci --include=dev) && npm run build"
   publish = "public"
 
 [[headers]]
