@@ -1,23 +1,28 @@
 {
-  "name": "v4",
-  "description": "Personal Website V4",
-  "version": "1.0.0",
-  "author": "Brittany Chiang <brittany.chiang@gmail.com>",
+  "name": "abdessamad-lahlaoui-portfolio",
+  "description": "Personal Website & AI / Data Science Engineering Portfolio of Abdessamad Lahlaoui",
+  "version": "2.0.0",
+  "author": "Abdessamad Lahlaoui <abdessamadlahlaoui0@gmail.com>",
   "repository": {
     "type": "git",
-    "url": "https://github.com/bchiang7/v4"
+    "url": "https://github.com/Abdessamadlhaloui/v4"
   },
   "keywords": [
-    "gatsby"
+    "gatsby",
+    "portfolio",
+    "ai-engineer",
+    "data-science",
+    "machine-learning",
+    "rag"
   ],
   "license": "MIT",
   "browserslist": "> 0.25%, not dead",
   "scripts": {
-    "build": "gatsby build",
-    "develop": "gatsby develop",
+    "build": "cross-env NODE_OPTIONS=--openssl-legacy-provider gatsby build",
+    "develop": "cross-env NODE_OPTIONS=--openssl-legacy-provider gatsby develop",
     "format": "prettier --write \"**/*.{js,jsx,json,md}\"",
     "start": "npm run develop",
-    "serve": "gatsby serve",
+    "serve": "cross-env NODE_OPTIONS=--openssl-legacy-provider gatsby serve",
     "clean": "gatsby clean",
     "prepare": "husky install",
     "lint-staged": "lint-staged"
@@ -67,6 +72,7 @@
     "@upstatement/eslint-config": "^1.0.0",
     "@upstatement/prettier-config": "^1.0.0",
     "babel-preset-gatsby": "^1.4.0",
+    "cross-env": "^10.1.0",
     "eslint": "^7.25.0",
     "eslint-config-prettier": "^8.3.0",
     "eslint-plugin-jsx-a11y": "^6.4.1",
@@ -75,5 +81,9 @@
     "husky": "^6.0.0",
     "lint-staged": "^10.1.2",
     "prettier": "^2.2.1"
+  },
+  "overrides": {
+    "postcss": "^8.4.31",
+    "postcss-safe-parser": "^6.0.0"
   }
 }

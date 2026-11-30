@@ -2,12 +2,12 @@ const config = require('./src/config');
 
 module.exports = {
   siteMetadata: {
-    title: 'Brittany Chiang',
+    title: 'Abdessamad Lahlaoui | AI & Data Science Engineer',
     description:
-      'Brittany Chiang is a software engineer who specializes in building (and occasionally designing) exceptional digital experiences.',
-    siteUrl: 'https://brittanychiang.com', // No trailing slash allowed!
+      'Abdessamad Lahlaoui is an AI & Data Science Engineering student at ENSA Agadir, Morocco, specializing in LLM systems, RAG architecture, Machine Learning, and scalable data engineering pipelines. Seeking a 2027 PFE internship.',
+    siteUrl: 'https://abdessamadlahlaoui.github.io', // No trailing slash allowed!
     image: '/og.png', // Path to your image you placed in the 'static' folder
-    twitterUsername: '@bchiang7',
+    twitterUsername: '',
   },
   plugins: [
     `gatsby-plugin-react-helmet`,
@@ -20,8 +20,8 @@ module.exports = {
     {
       resolve: `gatsby-plugin-manifest`,
       options: {
-        name: 'Brittany Chiang',
-        short_name: 'Brittany Chiang',
+        name: 'Abdessamad Lahlaoui',
+        short_name: 'Abdessamad Lahlaoui',
         start_url: '/',
         background_color: config.colors.darkNavy,
         theme_color: config.colors.navy,

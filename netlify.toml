@@ -1,0 +1,25 @@
+[build]
+  command = "npm run build"
+  publish = "public"
+
+[build.environment]
+  NODE_VERSION = "18"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/resume.pdf"
+  [headers.values]
+    Content-Disposition = "attachment; filename=\"Abdessamad_Lahlaoui_CV.pdf\""
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
