@@ -5,7 +5,7 @@ import sr from '@utils/sr';
 import { usePrefersReducedMotion } from '@hooks';
 
 const StyledContactSection = styled.section`
-  max-width: 600px;
+  max-width: 650px;
   margin: 0 auto 100px;
   text-align: center;
 
@@ -33,11 +33,54 @@ const StyledContactSection = styled.section`
 
   .title {
     font-size: clamp(40px, 5vw, 60px);
+    margin-bottom: 20px;
   }
 
-  .email-link {
-    ${({ theme }) => theme.mixins.bigButton};
-    margin-top: 50px;
+  p {
+    font-size: var(--fz-lg);
+    line-height: 1.6;
+    color: var(--slate);
+
+    strong {
+      color: var(--lightest-slate);
+    }
+  }
+
+  .location-badge {
+    margin: 25px 0 10px;
+    font-family: var(--font-mono);
+    font-size: var(--fz-sm);
+    color: var(--light-slate);
+
+    span {
+      color: var(--green);
+    }
+  }
+
+  .contact-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 40px;
+
+    .email-link {
+      ${({ theme }) => theme.mixins.bigButton};
+    }
+
+    .linkedin-link {
+      ${({ theme }) => theme.mixins.smallButton};
+      padding: 18px 28px;
+      font-size: var(--fz-sm);
+      border-color: var(--slate);
+      color: var(--lightest-slate);
+
+      &:hover,
+      &:focus {
+        border-color: var(--green);
+        color: var(--green);
+      }
+    }
   }
 `;
 
@@ -60,13 +103,31 @@ const Contact = () => {
       <h2 className="title">Get In Touch</h2>
 
       <p>
-        Although I’m not currently looking for any new opportunities, my inbox is always open.
-        Whether you have a question or just want to say hi, I’ll try my best to get back to you!
+        I am currently actively seeking a <strong>2027 PFE Internship</strong> (End-of-Studies
+        Project) in Artificial Intelligence, Data Science, or Machine Learning Engineering. Whether
+        you have an opportunity, want to discuss RAG architecture &amp; distributed systems, or just
+        want to connect, my inbox is always open!
       </p>
 
-      <a className="email-link" href={`mailto:${email}`}>
-        Say Hello
-      </a>
+      <div className="location-badge">
+        <span role="img" aria-label="pin">
+          📍
+        </span>{' '}
+        Casablanca &amp; Agadir, Morocco &bull; <span>Open to On-Site, Hybrid &amp; Remote</span>
+      </div>
+
+      <div className="contact-buttons">
+        <a className="email-link" href={`mailto:${email}`}>
+          Say Hello
+        </a>
+        <a
+          className="linkedin-link"
+          href="https://www.linkedin.com/in/abdessamad-lahlaoui-315615253/"
+          target="_blank"
+          rel="noreferrer">
+          Connect on LinkedIn
+        </a>
+      </div>
     </StyledContactSection>
   );
 };
